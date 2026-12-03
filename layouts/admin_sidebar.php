@@ -90,6 +90,12 @@ $adminNavItems = [
         'permission' => 'medical_reports.view',
     ],
     [
+        'label' => 'Clinic Renewal',
+        'href' => BASE_URL . '/views/admin/clinic_renewals.php',
+        'matches' => ['clinic_renewals.php'],
+        'super_admin_only' => true,
+    ],
+    [
         'label' => 'Configuration',
         'href' => BASE_URL . '/views/admin/configuration.php',
         'matches' => ['configuration.php'],

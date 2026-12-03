@@ -22,6 +22,7 @@ define('BASE_URL', rtrim($baseUri, '/'));
 if($_SERVER['HTTP_HOST'] == 'localhost:8081')
 {
     $host = 'localhost';
+    #$db   = 'physio_clinic_live';
     $db   = 'physio_clinic';
     $user = 'root';
     $pass = '';

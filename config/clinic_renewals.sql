@@ -1,0 +1,18 @@
+CREATE TABLE IF NOT EXISTS clinic_renewal_payments (
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ amount DECIMAL(12,2) NOT NULL,
+ collected_on DATE NOT NULL,
+ next_due_date DATE NOT NULL,
+ payment_method VARCHAR(30) NOT NULL,
+ reference VARCHAR(150) NOT NULL DEFAULT '',
+ notes TEXT NOT NULL,
+ recorded_by INT NOT NULL,
+ recorded_by_name VARCHAR(150) NOT NULL,
+ request_token CHAR(64) NOT NULL UNIQUE,
+ created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+CREATE TABLE IF NOT EXISTS clinic_renewal_state (
+ id TINYINT UNSIGNED PRIMARY KEY,
+ last_payment_id BIGINT UNSIGNED NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+INSERT IGNORE INTO clinic_renewal_state (id, last_payment_id) VALUES (1, NULL);

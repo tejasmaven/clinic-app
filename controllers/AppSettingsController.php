@@ -49,7 +49,7 @@ class AppSettingsController {
 
     public function updateLogo(array $file): string {
         if (($file['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_NO_FILE) {
-            return 'Please select a JPG logo to upload.';
+            return 'Please select a JPG or PNG logo to upload.';
         }
 
         if (($file['error'] ?? UPLOAD_ERR_OK) !== UPLOAD_ERR_OK) {
@@ -57,8 +57,8 @@ class AppSettingsController {
         }
 
         $extension = strtolower(pathinfo($file['name'] ?? '', PATHINFO_EXTENSION));
-        if ($extension !== 'jpg') {
-            return 'Logo must be uploaded as a .jpg file.';
+        if (!in_array($extension, ['jpg', 'jpeg', 'png'], true)) {
+            return 'Logo must have a .jpg, .jpeg, or .png filename.';
         }
 
         $tmpName = $file['tmp_name'] ?? '';
@@ -66,12 +66,43 @@ class AppSettingsController {
             return 'Invalid logo upload.';
         }
 
-        $imageInfo = getimagesize($tmpName);
-        if ($imageInfo === false || ($imageInfo['mime'] ?? '') !== 'image/jpeg') {
-            return 'Logo must be a valid JPG image.';
+        $imageInfo = @getimagesize($tmpName);
+        $mime = $imageInfo['mime'] ?? '';
+        if (!in_array($mime, ['image/jpeg', 'image/png'], true)) {
+            return 'Logo must be a valid JPG or PNG image.';
         }
 
         $targetPath = __DIR__ . '/../assets/logo.jpg';
+        if ($mime === 'image/png') {
+            if (!function_exists('imagecreatefrompng') || !function_exists('imagejpeg')) {
+                return 'PNG logos require the PHP GD extension. Please upload a JPG image instead.';
+            }
+
+            $image = @imagecreatefrompng($tmpName);
+            if ($image === false) {
+                return 'Logo must be a valid JPG or PNG image.';
+            }
+
+            // JPEG has no transparency; composite the PNG on a white background.
+            $background = imagecreatetruecolor(imagesx($image), imagesy($image));
+            if ($background === false) {
+                imagedestroy($image);
+                return 'Logo could not be processed.';
+            }
+            $white = imagecolorallocate($background, 255, 255, 255);
+            imagefill($background, 0, 0, $white);
+            imagecopy($background, $image, 0, 0, 0, 0, imagesx($image), imagesy($image));
+            $saved = imagejpeg($background, $targetPath, 90);
+            imagedestroy($background);
+            imagedestroy($image);
+
+            if (!$saved) {
+                return 'Logo could not be saved. Please check file permissions for the assets folder.';
+            }
+
+            return 'Logo updated successfully.';
+        }
+
         if (!move_uploaded_file($tmpName, $targetPath)) {
             return 'Logo could not be saved. Please check file permissions for the assets folder.';
         }

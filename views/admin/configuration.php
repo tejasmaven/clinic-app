@@ -50,9 +50,9 @@ include '../../includes/header.php';
                     <form method="POST" enctype="multipart/form-data" class="row g-3 align-items-end">
                         <input type="hidden" name="action" value="upload_logo">
                         <div class="col-12 col-lg-8">
-                            <label for="logo" class="form-label">Upload JPG logo</label>
-                            <input type="file" id="logo" name="logo" class="form-control" accept=".jpg,image/jpeg" required>
-                            <div class="form-text">The uploaded file replaces assets/logo.jpg and is used wherever the site logo appears.</div>
+                            <label for="logo" class="form-label">Upload JPG or PNG logo</label>
+                            <input type="file" id="logo" name="logo" class="form-control" accept=".jpg,.jpeg,.png,image/jpeg,image/png" required>
+                            <div class="form-text">The logo is saved as a JPG and used wherever the site logo appears. Transparent areas are shown in white.</div>
                         </div>
                         <div class="col-12 col-lg-4">
                             <button class="btn btn-primary w-100">Upload Logo</button>

@@ -61,19 +61,28 @@ the following order can be used:
 
 ```bash
 mysql -u root -p physio_clinic < config/update_password_hash_fields.sql
+<<<<<<< ours
 mysql -u root -p physio_clinic < config/update_patients_password_hash_nullable.sql
+=======
+>>>>>>> theirs
 mysql -u root -p physio_clinic < config/update_patients_table.sql
 mysql -u root -p physio_clinic < config/machines.sql
 mysql -u root -p physio_clinic < config/treatment_machines.sql
 mysql -u root -p physio_clinic < config/patient_report_file_types.sql
 mysql -u root -p physio_clinic < config/file_master.sql
+<<<<<<< ours
 mysql -u root -p physio_clinic < config/update_file_master_treatment_session_nullable.sql
+=======
+>>>>>>> theirs
 mysql -u root -p physio_clinic < config/payments.sql
 mysql -u root -p physio_clinic < config/update_treatment_episodes_add_fee_amount.sql
 mysql -u root -p physio_clinic < config/update_treatment_sessions_add_therapist_fields.sql
 mysql -u root -p physio_clinic < config/exercise_groups.sql
+<<<<<<< ours
 mysql -u root -p physio_clinic < config/app_settings.sql
 mysql -u root -p physio_clinic < config/app_logs.sql
+=======
+>>>>>>> theirs
 ```
 
 Do not run a migration again if the target columns or constraints already exist.
@@ -154,6 +163,7 @@ When Apache rewriting is enabled, the shorter Admin URL
 
 After signing in, confirm that the dashboard loads, database records can be read,
 and a test upload can be saved under `uploads/patient_docs/`.
+<<<<<<< ours
 
 ### 2.7 Create the hidden super admin login
 
@@ -181,3 +191,5 @@ landing page, and login pages.
 The super admin can also open Admin Panel > View Logs to search user action logs
 and highlighted application error logs. Actions performed by the super admin are
 not stored in the action log.
+=======
+>>>>>>> theirs

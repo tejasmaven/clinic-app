@@ -71,3 +71,18 @@ $siteName = get_site_name();
     </div>
 </nav>
 <main class="app-main container-fluid py-4 px-3 px-lg-4">
+<?php
+if ($isLoggedIn && $currentRole === 'Admin') {
+    require_once __DIR__ . '/renewals.php';
+    try {
+        $renewal = current_clinic_renewal($pdo);
+        $notice = $renewal ? renewal_notice($renewal['next_due_date']) : null;
+        if ($notice) {
+            echo '<div class="alert alert-' . $notice['type'] . '" role="alert">'
+                . htmlspecialchars($notice['message'], ENT_QUOTES, 'UTF-8') . '</div>';
+        }
+    } catch (PDOException $e) {
+        error_log('Clinic renewal reminder unavailable: ' . $e->getMessage());
+    }
+}
+?>
